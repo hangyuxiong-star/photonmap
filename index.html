@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="PhotonMap 数字光子神经网络任务识别与硬件映射演示平台">
+  <title>PhotonMap · 数字光子映射平台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="costs.css">
+  <style>
+    .walkthrough{margin:12px 0;padding:24px;background:linear-gradient(145deg,#101923,#0c141d);border:1px solid var(--line);border-radius:12px;overflow:hidden}.walkthrough-head{display:flex;align-items:start;justify-content:space-between}.walkthrough-head h3{font-size:20px;margin-top:7px}.live-chip{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.live-chip i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}.perspective-flow{display:grid;grid-template-columns:1fr 42px 1fr 42px 1fr 42px 1fr;align-items:center;gap:8px;padding:42px 0 30px}.perspective-stage{min-width:0}.perspective-card{height:122px;border:1px solid #607080;background:#0e1722;transform:perspective(440px) rotateX(54deg) rotateZ(12deg);transform-origin:center;box-shadow:8px 12px 0 #091019;padding:16px;color:#cdd7e4;position:relative;transition:.35s transform,.35s border-color}.perspective-stage:hover .perspective-card{transform:perspective(440px) rotateX(47deg) rotateZ(8deg) translateY(-5px);border-color:var(--cyan)}.mini-title{font:11px ui-monospace,monospace}.mini-line{height:8px;background:#172a42;margin:8px 0}.mini-line.wide{width:82%}.mini-graph{display:grid;grid-template-columns:1fr 17px 1fr;align-items:center;gap:5px}.mini-graph span,.mnk span{font:10px ui-monospace,monospace;border:1px solid #526276;padding:7px;text-align:center}.mini-graph b{width:13px;height:13px;border-radius:50%;border:1px solid #6a7c91}.mnk{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.map-card{padding:13px}.map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;height:70px}.map-grid i{border:1px solid #33495d}.map-grid i.on{background:#183650}.map-card strong{position:absolute;inset:0;display:grid;place-items:center;font:11px ui-monospace,monospace;color:var(--ink)}.plan-lines{display:grid;gap:8px}.plan-lines i{display:block;height:1px;background:#485969}.plan-lines i:nth-child(2){width:80%}.plan-lines i:nth-child(3){width:90%}.plan-card code{position:absolute;left:16px;bottom:14px;color:var(--ink)}.plan-card>b{position:absolute;right:16px;top:13px;color:var(--blue);font-size:23px}.flow-arrow{font-style:normal;font-size:38px;color:#64768a;text-align:center}.stage-copy{display:grid;gap:7px;margin-top:22px}.stage-copy b{font-size:16px}.stage-copy span{font-size:12px;color:var(--muted);line-height:1.5}.walkthrough-output{border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:1fr 1.05fr;gap:30px}.walkthrough-output h3{font-size:18px;margin-bottom:14px}.walkthrough-tiles{display:grid;grid-template-columns:repeat(7,minmax(36px,1fr));gap:7px}.walkthrough-tiles span{height:48px;display:grid;place-items:center;background:#172539;color:#d8e4f0;font:11px ui-monospace,monospace}.walkthrough-output p{color:var(--muted);font-size:12px;line-height:1.55;margin-top:12px}.walkthrough-output pre{margin:0;background:#0a1119;border:1px solid #1d2b3a;padding:18px;overflow:auto;min-height:205px}.walkthrough-output code{font:12px/1.7 ui-monospace,monospace;color:#d7e1ec}@media(max-width:1000px){.perspective-flow{grid-template-columns:1fr 1fr;gap:28px}.flow-arrow{display:none}}@media(max-width:720px){.perspective-flow,.walkthrough-output{grid-template-columns:1fr}.perspective-card{max-width:250px;margin:auto}.stage-copy{text-align:center}.walkthrough-tiles{grid-template-columns:repeat(5,1fr)}}
+    .simulation{margin:12px 0;padding:24px;background:linear-gradient(145deg,#111c28,#0c141d);border:1px solid var(--line);border-radius:12px}.simulation-head{display:flex;justify-content:space-between;gap:24px;align-items:start}.simulation-head h3{font-size:20px;margin-top:7px}.simulation-head p{max-width:560px;color:var(--muted);font-size:12px;line-height:1.6}.sim-controls{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin:28px 0 20px}.range-label{display:grid;grid-template-columns:1fr auto;gap:8px;color:var(--muted);font-size:12px}.range-label input{grid-column:1/-1;width:100%;accent-color:var(--cyan)}.range-label output{color:var(--cyan);font:13px ui-monospace,monospace}.sim-presets{display:flex;gap:7px}.sim-presets button{border:1px solid var(--line);background:#101a25;color:var(--muted);padding:9px 12px;border-radius:7px;cursor:pointer}.sim-presets button.active{color:var(--ink);border-color:#3b7783;background:#112b32}.sim-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sim-metrics article{padding:16px;background:#0b141e;border:1px solid #1e2e3e;border-radius:9px}.sim-metrics span{display:block;color:var(--muted);font-size:11px}.sim-metrics strong{display:block;margin-top:9px;font-size:22px;font-variant-numeric:tabular-nums}.sim-compare{margin-top:20px;display:grid;gap:11px}.sim-row{display:grid;grid-template-columns:130px 1fr 90px;align-items:center;gap:12px;font-size:12px}.sim-row>span{color:var(--muted)}.sim-track{height:8px;background:#172330;border-radius:10px;overflow:hidden}.sim-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));width:100%;transition:.2s width}.sim-fill.noisy{background:linear-gradient(90deg,var(--orange),#ffcc66)}.sim-row b{text-align:right;font:12px ui-monospace,monospace}.sim-note{margin-top:18px;color:#728397;font-size:11px;line-height:1.6}@media(max-width:720px){.simulation-head{display:grid}.sim-controls{grid-template-columns:1fr}.sim-metrics{grid-template-columns:1fr 1fr}.sim-row{grid-template-columns:90px 1fr 75px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PhotonMap 首页"><span class="brand-mark">P</span><span>PhotonMap</span></a>
+    <nav aria-label="页面导航"><a href="#compiler">编译演示</a><a href="#architecture">系统架构</a><a href="#evidence">论文依据</a></nav>
+    <span class="status"><i></i>Prototype v0.1</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">DIGITAL PHOTONIC COMPILER</div>
+      <h1>把神经网络计算图，<br><em>映射到数字光子硬件。</em></h1>
+      <p>面向二进制编码数字光乘法器的软件层 API：自动识别、分解、切片和调度 ONNX 神经网络任务。</p>
+      <div class="hero-actions"><a class="button primary" href="#compiler">开始演示</a><a class="button" href="#architecture">查看架构</a></div>
+      <div class="signal" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="compiler" id="compiler">
+      <div class="section-heading"><div><span class="kicker">INTERACTIVE DEMO</span><h2>论文工作负载映射实验</h2></div><p>选择网络结构与论文硬件配置，实时查看识别、分解和调度结果。</p></div>
+
+      <article class="input-lab" aria-labelledby="input-lab-title">
+        <div class="input-copy"><span class="card-label">CUSTOM INPUT</span><h3 id="input-lab-title">上传图片运行论文形状重建</h3><p>图片只在当前浏览器中处理。系统会缩放为28×28灰度图，拆成4×14×14 INT8特征图，再通过3×3、stride=2的分组转置卷积恢复并注入SER。该流程验证真实像素与数字光学数据通路，不冒充论文未公开的训练权重。</p></div>
+        <div class="input-controls">
+          <label>输入类型<select id="input-kind"><option value="text">文字</option><option value="image">图片</option></select></label>
+          <div class="input-pane" id="text-pane">
+            <textarea id="text-input" rows="4" placeholder="在这里粘贴一段文字，例如：数字光子计算可以加速神经网络中的矩阵乘法。"></textarea>
+            <label class="compact-upload"><input id="text-file" type="file" accept="text/plain,.txt,.md"><span>选择文字文件</span></label>
+          </div>
+          <div class="input-pane hidden" id="image-pane">
+            <label class="image-drop"><input id="image-input" type="file" accept="image/*"><span>选择 JPG、PNG 或 WebP 图片</span></label>
+            <img id="image-preview" alt="上传图片预览" hidden>
+          </div>
+          <button id="analyze-input" class="button primary" type="button">运行输入与映射</button>
+          <p id="input-message" class="input-message" aria-live="polite">等待输入文字或图片。</p>
+        </div>
+      </article>
+
+      <article class="reconstruction-panel" id="reconstruction-panel" hidden>
+        <header><div><span class="card-label">REAL-PIXEL RECONSTRUCTION</span><h3>真实像素转置卷积结果</h3></div><span class="method-badge">结构验证 · 非论文权重</span></header>
+        <div class="image-compare">
+          <figure><canvas id="source-canvas" width="28" height="28"></canvas><figcaption>上传图像 · 28×28灰度</figcaption></figure>
+          <figure><canvas id="reference-canvas" width="28" height="28"></canvas><figcaption>整数参考输出</figcaption></figure>
+          <figure><canvas id="optical-canvas" width="28" height="28"></canvas><figcaption>数字光学仿真输出</figcaption></figure>
+        </div>
+        <div class="reconstruction-metrics"><div><span>特征图</span><strong>4×14×14</strong></div><div><span>转置卷积</span><strong>3×3 / s2</strong></div><div><span>MSE</span><strong id="image-mse">0</strong></div><div><span>PSNR</span><strong id="image-psnr">∞</strong></div><div><span>像素匹配率</span><strong id="image-match">100%</strong></div></div>
+        <p>实现方式：pixel-unshuffle生成四个特征图，四个稀疏3×3核通过分组ConvTranspose恢复偶/奇像素位置。后续可替换为自训练MNIST自编码器权重。</p>
+      </article>
+
+      <div class="control-panel">
+        <label>工作负载<select id="workload"><option value="paper-autoencoder">论文自编码器</option><option value="lenet-like">LeNet-like</option><option value="resnet-block-like">ResNet block-like</option><option value="transformer-mlp-like">Transformer MLP-like</option></select></label>
+        <label>光子硬件<select id="hardware"><option value="dom-int16x8-dual-mrr">CLEO'26 · 16×8-bit 双微环</option><option value="dom-int8">ECOC'25 · INT8 多维编码</option></select></label>
+        <button id="compile" class="button primary" type="button">运行映射</button>
+      </div>
+
+      <div class="pipeline" aria-label="编译流程">
+        <div class="pipe-step active"><b>01</b><span>ONNX 导入<small>静态形状推断</small></span></div><i>→</i>
+        <div class="pipe-step"><b>02</b><span>任务识别<small>Conv / GEMM / Deconv</small></span></div><i>→</i>
+        <div class="pipe-step"><b>03</b><span>硬件切片<small>M × N × K tiles</small></span></div><i>→</i>
+        <div class="pipe-step"><b>04</b><span>依赖调度<small>执行计划 JSON</small></span></div>
+      </div>
+
+      <div class="metrics" aria-live="polite">
+        <article><span>映射覆盖率</span><strong id="coverage">50%</strong><small id="nodes">1 / 2 nodes</small></article>
+        <article><span>光子任务</span><strong id="tasks">1</strong><small>recognized tasks</small></article>
+        <article><span>硬件切片</span><strong id="tiles">13</strong><small>scheduled tiles</small></article>
+        <article><span>估算延迟</span><strong id="latency">10.035 µs</strong><small>model estimate</small></article>
+      </div>
+
+      <article class="resource-panel" aria-labelledby="resource-title">
+        <header><div><span class="card-label">ACTIVITY-BASED COST MODEL</span><h3 id="resource-title">硬件资源、能耗与面积</h3></div><span class="method-badge">Estimated · 工程假设</span></header>
+        <div class="resource-metrics">
+          <div><span>光学 MAC 等效量</span><strong id="cost-macs">28,224</strong></div>
+          <div><span>占用波长</span><strong id="cost-wavelengths">8</strong></div>
+          <div><span>活动微环</span><strong id="cost-rings">16</strong></div>
+          <div><span>ADC / DAC</span><strong id="cost-adc">1 / 8</strong></div>
+          <div><span>编码位周期</span><strong id="cost-periods">50,176</strong></div>
+          <div><span>静态 / 动态能耗</span><strong id="cost-energy-split">20.49 / 20.66 µJ</strong></div>
+          <div><span>估算总能耗</span><strong id="cost-energy">41.15 µJ</strong></div>
+          <div><span>估算面积</span><strong id="cost-area">6.33 mm²</strong></div>
+          <div><span>能效</span><strong id="cost-efficiency">0.69 GMAC/J</strong></div>
+          <div><span>相对 INT8 基线</span><strong id="cost-speedup">6.25×</strong></div>
+        </div>
+        <div class="comparison-wrap">
+          <table class="comparison-table">
+            <thead><tr><th>方案</th><th>精度</th><th>本任务延迟</th><th>任务能耗</th><th>数据性质</th></tr></thead>
+            <tbody><tr class="current"><td>PhotonMap 数字光子</td><td id="compare-precision">16×8-bit</td><td id="compare-latency">10.035 µs</td><td id="compare-energy">25.09 µJ</td><td>映射模型 + 功率假设</td></tr><tr><td>CPU / GPU</td><td>INT8 / FP16</td><td>待同任务实测</td><td>待功率计实测</td><td>后续基线</td></tr><tr><td>模拟光子方案</td><td>常见 INT4 左右</td><td>需按论文口径换算</td><td>需包含 ADC/DAC</td><td>不可直接横比</td></tr></tbody>
+          </table>
+        </div>
+        <div class="optimization-advice"><span class="card-label">OPTIMIZATION NOTES</span><h4>当前映射的优化方向</h4><ul id="optimization-list"><li>双微环 5 Gbit/s 配置相对 ECOC'25 INT8 基线缩短估算延迟。</li><li>优先减少 K 维切片，降低部分和累加次数。</li><li>CPU/GPU 对比需使用相同输入、精度、批量和计时边界。</li></ul></div>
+        <p class="resource-note">资源和活动次数由映射计划计算。能耗采用“静态功率×时延 + DAC/ADC/移位累加/SRAM活动次数×单次能耗”，面积由器件数量乘单元面积估算。当前默认值是透明的工程假设，不是论文实测；正式结果需要用论文、数据手册或硬件测量逐项校准。</p>
+      </article>
+
+      <article class="walkthrough" aria-labelledby="walkthrough-title">
+        <header class="walkthrough-head">
+          <div><span class="card-label">COMPILER WALKTHROUGH</span><h3 id="walkthrough-title">从 ONNX 到光子执行计划</h3></div>
+          <span class="live-chip"><i></i>随映射结果更新</span>
+        </header>
+        <div class="perspective-flow">
+          <div class="perspective-stage">
+            <div class="perspective-card model-card"><div class="mini-title">ONNX</div><div class="mini-line wide"></div><div class="mini-graph"><span id="flow-input">14×14</span><b></b><span id="flow-output">28×28</span></div></div>
+            <div class="stage-copy"><b>模型输入</b><span id="flow-model-caption">4×14×14 INT8 特征图</span></div>
+          </div>
+          <i class="flow-arrow">→</i>
+          <div class="perspective-stage">
+            <div class="perspective-card task-card"><div class="mini-title" id="flow-op">ConvTranspose</div><div class="mini-line wide"></div><div class="mnk"><span>M</span><span>N</span><span>K</span></div></div>
+            <div class="stage-copy"><b>任务识别</b><span id="flow-mnk">M=784 · N=4 · K=9</span></div>
+          </div>
+          <i class="flow-arrow">→</i>
+          <div class="perspective-stage">
+            <div class="perspective-card map-card"><div class="map-grid" id="mini-map"></div><strong id="flow-tile-count">13 tiles</strong></div>
+            <div class="stage-copy"><b>硬件映射</b><span id="flow-hardware">8 波长 · 双微环 · 5 Gbit/s</span></div>
+          </div>
+          <i class="flow-arrow">→</i>
+          <div class="perspective-stage">
+            <div class="perspective-card plan-card"><div class="plan-lines"><i></i><i></i><i></i><i></i></div><code>plan.json</code><b>✓</b></div>
+            <div class="stage-copy"><b>执行计划</b><span>供 FPGA/PIC runtime 使用</span></div>
+          </div>
+        </div>
+        <div class="walkthrough-output">
+          <div><h3>实际分解结果</h3><div class="walkthrough-tiles" id="walkthrough-tiles"></div><p>每个 tile 记录 M/N/K 范围、编码方式、波长数、ADC 电平、周期与依赖。</p></div>
+          <div><h3>输出片段</h3><pre><code id="plan-snippet"></code></pre></div>
+        </div>
+      </article>
+
+      <article class="simulation" aria-labelledby="sim-title">
+        <header class="simulation-head">
+          <div><span class="card-label">NUMERICAL SIMULATION</span><h3 id="sim-title">数字光学误差仿真</h3></div>
+          <p>论文计算尺寸：100 组、4×14×14 INT8 特征图，经分组转置卷积得到 4×28×28 输出。理想模式与整数参考逐元素一致。</p>
+        </header>
+        <div class="sim-controls">
+          <label class="range-label"><span>符号错误率 SER</span><output id="ser-value">0.0059</output><input id="ser-slider" type="range" min="0" max="0.02" step="0.0001" value="0.0059"></label>
+          <div class="sim-presets"><button id="ideal-preset" type="button">理想数字光学</button><button id="paper-preset" class="active" type="button">论文最差 SER</button></div>
+        </div>
+        <div class="sim-metrics" aria-live="polite">
+          <article><span>输出符号</span><strong>313,600</strong></article><article><span>注入错误</span><strong id="sim-errors">1,817</strong></article><article><span>均方误差 MSE</span><strong id="sim-mse">0.005794</strong></article><article><span>精确匹配率</span><strong id="sim-match">99.42%</strong></article>
+        </div>
+        <div class="sim-compare">
+          <div class="sim-row"><span>理想数字光学</span><div class="sim-track"><div class="sim-fill"></div></div><b>100.00%</b></div>
+          <div class="sim-row"><span>当前误差场景</span><div class="sim-track"><div class="sim-fill noisy" id="sim-bar"></div></div><b id="sim-bar-label">99.42%</b></div>
+        </div>
+        <p class="sim-note">系统级相邻 ADC 电平误判模型；用于研究软件映射后的误差传播，不等同于微环 FDTD 或电磁场仿真。</p>
+      </article>
+
+      <div class="result-grid">
+        <article class="graph-card">
+          <header><div><span class="card-label">COMPUTE GRAPH</span><h3 id="graph-title">生成式图像重建</h3></div><span class="badge">INT8</span></header>
+          <div class="graph" id="graph"></div>
+          <div class="legend"><span><i class="optical"></i>光子计算</span><span><i class="electronic"></i>电子回退</span></div>
+        </article>
+        <article class="tile-card">
+          <header><div><span class="card-label">TILE SCHEDULE</span><h3>执行切片</h3></div><span id="cycle-badge" class="badge">50,176 cycles</span></header>
+          <div class="tile-map" id="tile-map" aria-label="硬件切片图"></div>
+          <div class="tile-detail" id="tile-detail">M=784 · N=4 · K=9 · 8 wavelengths</div>
+        </article>
+      </div>
+
+      <div class="import-box">
+        <div><span class="card-label">REAL PLAN INSPECTOR</span><h3>导入真实编译计划</h3><p>拖入 PhotonMap 后端产生的 <code>plan.json</code>，页面将读取真实任务、tile 和周期数据。ONNX 编译仍由 Python 后端完成。</p></div>
+        <label class="upload"><input id="plan-file" type="file" accept="application/json,.json"><span>选择 plan.json</span></label>
+        <p id="import-message" class="import-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture">
+      <div class="section-heading"><div><span class="kicker">SOFTWARE STACK</span><h2>从模型到光子的四层架构</h2></div><p>保持前端、编译核心、硬件描述与运行时解耦，便于后续接入真实 FPGA/PIC。</p></div>
+      <div class="layers">
+        <article><b>01</b><h3>Model Frontend</h3><p>ONNX 校验、静态形状推断、initializer 与算子属性解析。</p><code>.onnx → Graph IR</code></article>
+        <article><b>02</b><h3>Optical Compiler</h3><p>识别矩阵乘、卷积和转置卷积，统一转换为 M/N/K 任务。</p><code>Graph IR → OpticalTask</code></article>
+        <article><b>03</b><h3>Mapper & Scheduler</h3><p>按波长、位宽与阵列容量切片，并保留图依赖和累加顺序。</p><code>OpticalTask → Tiles</code></article>
+        <article><b>04</b><h3>Runtime Adapter</h3><p>当前输出透明 JSON；真实 FPGA 指令与 MRR 配置接口为下一阶段。</p><code>Tiles → plan.json</code></article>
+      </div>
+    </section>
+
+    <section class="evidence" id="evidence">
+      <div class="section-heading"><div><span class="kicker">PAPER-CALIBRATED</span><h2>不是泛化概念，而是论文参数驱动</h2></div></div>
+      <div class="paper-grid">
+        <article><span>01 · ECOC 2025</span><h3>多维编码 INT8 光乘法</h3><ul><li>8 波长 · 时间/波长/幅度编码</li><li>N+1 ADC 电平</li><li>图像卷积零像素误差</li></ul></article>
+        <article class="featured"><span>02 · ECOC 2026</span><h3>生成式转置卷积</h3><ul><li>4×14×14 → 4×28×28</li><li>3×3 kernel · stride 2</li><li>1,000 图像 · MSE 3.42×10⁻⁵</li></ul></article>
+        <article><span>03 · CLEO 2026</span><h3>16×8-bit 双微环</h3><ul><li>5 Gbit/s · 80 GHz 间隔</li><li>16 MRR · ≥25 dB 消光比</li><li>最差错误率 5.9×10⁻³</li></ul></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>PhotonMap · Course Research Prototype</span><span>Digital photonic neural-network mapping</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
